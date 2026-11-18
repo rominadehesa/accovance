@@ -13,3 +13,7 @@ npm-debug.log*
 # Entorno
 .env
 .env.local
+
+# Originales de fotos (se publican las versiones .webp)
+*.HEIC
+*.heic

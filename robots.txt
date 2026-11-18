@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /GUIA_DISENO_ACCOVANCE_OPENCODE.md
+Disallow: /README.md
+
+Sitemap: https://accovance.com.ar/sitemap.xml
