@@ -136,8 +136,13 @@
 
     var playHeroVideo = function () {
       if (motionQuery && motionQuery.matches) return;
+      heroVideo.defaultMuted = true;
       heroVideo.muted = true;
+      heroVideo.volume = 0;
+      heroVideo.autoplay = true;
       heroVideo.playsInline = true;
+      heroVideo.setAttribute('muted', '');
+      heroVideo.setAttribute('playsinline', '');
       heroVideo.setAttribute('webkit-playsinline', '');
       var attempt = heroVideo.play();
       if (attempt && typeof attempt.catch === 'function') {
@@ -160,6 +165,13 @@
       heroVideo.addEventListener(eventName, playHeroVideo);
     });
 
+    var retryHeroVideo = function () {
+      if (!document.hidden && heroVideo.paused) playHeroVideo();
+    };
+    [0, 600, 1800, 3500].forEach(function (delay) {
+      window.setTimeout(retryHeroVideo, delay);
+    });
+
     var resumeOnInteraction = function () {
       if (heroVideo.paused) playHeroVideo();
     };
@@ -180,6 +192,7 @@
       else syncHeroVideo();
     });
 
+    window.addEventListener('focus', retryHeroVideo);
     window.addEventListener('pageshow', syncHeroVideo);
   }
 
